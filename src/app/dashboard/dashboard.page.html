@@ -1,0 +1,299 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-slate-100 font-display"
+  >
+    <div
+      class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-hidden bg-white dark:bg-[#2a1a19] shadow-lg min-h-screen"
+    >
+      <div
+        class="flex items-center px-6 pt-6 pb-2 justify-between sticky top-0 z-10 bg-white/95 dark:bg-[#2a1a19]/95 backdrop-blur-sm"
+      >
+        <div class="flex flex-col">
+          <span
+            class="text-xs font-semibold text-secondary-text uppercase tracking-wider"
+            >Bienvenido, Carlos</span
+          >
+          <h2
+            class="text-slate-900 dark:text-white text-2xl font-bold leading-tight"
+          >
+            Panel del Repartidor
+          </h2>
+        </div>
+        <button
+          class="relative p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+        >
+          <span class="material-symbols-outlined text-slate-700 dark:text-white"
+            >notifications</span
+          >
+          <span class="absolute top-2 right-2 flex h-2.5 w-2.5">
+            <span
+              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"
+            ></span>
+            <span
+              class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"
+            ></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto pb-24 px-6 pt-2 space-y-6">
+        <div
+          class="glass-card rounded-2xl p-4 shadow-sm flex items-center justify-between"
+        >
+          <div class="space-y-1">
+            <p
+              class="text-sm text-secondary-text dark:text-white/60 font-medium"
+            >
+              Estado actual
+            </p>
+            <p class="text-lg font-bold flex items-center gap-1 text-primary">
+              <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+              {{ isOnline() ? 'EN LINEA' : 'FUERA DE LINEA' }}
+            </p>
+            <p
+              class="text-xs font-semibold"
+              [class.text-green-600]="locationPermission() === 'granted'"
+              [class.text-amber-600]="locationPermission() === 'prompt'"
+              [class.text-red-600]="locationPermission() === 'denied'"
+              [class.text-gray-500]="locationPermission() === 'unknown' || locationPermission() === 'unsupported'"
+            >
+              {{ locationStatusLabel }}
+            </p>
+          </div>
+          <div
+            class="relative inline-block w-16 mr-2 align-middle select-none transition duration-200 ease-in"
+          >
+            <input
+              id="toggle"
+              [checked]="isOnline()"
+              type="checkbox"
+              name="toggle"
+              (change)="onToggleAvailability($event)"
+              class="toggle-checkbox absolute w-8 h-8 rounded-full bg-white border-2 appearance-none cursor-pointer transition-all duration-300 left-0 checked:left-8 top-1 z-10 flex items-center justify-center"
+            />
+            <label
+              for="toggle"
+              class="toggle-label block overflow-hidden h-10 rounded-full bg-gray-300 cursor-pointer transition-colors duration-300"
+            ></label>
+            <span
+              class="material-symbols-outlined absolute right-2 top-2.5 text-white text-lg pointer-events-none z-20"
+              >check</span
+            >
+          </div>
+        </div>
+
+        <div>
+          <h3
+            class="text-slate-900 dark:text-white text-lg font-bold mb-3 flex items-center gap-2"
+          >
+            Pedido Activo
+            <span
+              class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full uppercase font-bold tracking-wide"
+              >{{ activeOrder ? 'En curso' : 'Sin activo' }}</span
+            >
+          </h3>
+
+          @if (activeOrder) {
+          <div
+            class="glass-card rounded-2xl p-4 shadow-sm relative overflow-hidden group cursor-pointer hover:shadow-md transition-all border-l-4 border-l-primary"
+          >
+            <div class="flex justify-between items-start mb-3">
+              <div class="flex gap-3">
+                <div
+                  class="bg-white dark:bg-white/10 p-2 rounded-xl h-12 w-12 flex items-center justify-center shadow-sm"
+                >
+                  <span class="material-symbols-outlined text-primary"
+                    >lunch_dining</span
+                  >
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 dark:text-white">
+                    {{ formatOrderCode(activeOrder.id) }}
+                  </h4>
+                  <p class="text-xs text-secondary-text dark:text-white/60">
+                    {{ activeOrder.restaurantName || 'Restaurante' }}
+                  </p>
+                </div>
+              </div>
+              <span
+                class="text-xs font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 px-2 py-1 rounded-md"
+                >{{ activeOrder.status || 'En curso' }}</span
+              >
+            </div>
+
+            <div
+              class="relative pl-4 border-l-2 border-dashed border-gray-300 dark:border-white/20 space-y-4 my-2"
+            >
+              <div class="relative">
+                <div
+                  class="absolute -left-[21px] top-1 h-3 w-3 rounded-full bg-primary ring-4 ring-white dark:ring-[#2a1a19]"
+                ></div>
+                <p class="text-xs font-semibold text-slate-900 dark:text-white">
+                  {{ activeOrder.restaurantName || 'Restaurante' }}
+                </p>
+                <p class="text-[10px] text-gray-500 dark:text-gray-400">
+                  {{ activeOrder.restaurantAddress || 'Direccion no disponible'
+                  }}
+                </p>
+              </div>
+              <div class="relative">
+                <div
+                  class="absolute -left-[21px] top-1 h-3 w-3 rounded-full bg-gray-300 dark:bg-gray-600 ring-4 ring-white dark:ring-[#2a1a19]"
+                ></div>
+                <p class="text-xs font-semibold text-slate-900 dark:text-white">
+                  {{ activeOrder.customerName || 'Cliente' }}
+                </p>
+                <p class="text-[10px] text-gray-500 dark:text-gray-400">
+                  {{ activeOrder.customerAddress || 'Direccion de entrega no
+                  disponible' }}
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="mt-4 pt-3 border-t border-gray-100 dark:border-white/10 flex justify-between items-center"
+            >
+              <div
+                class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1"
+              >
+                <span class="material-symbols-outlined text-base"
+                  >schedule</span
+                >
+                En curso
+              </div>
+              <button
+                class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-lg shadow-sm hover:bg-red-700 transition-colors"
+                (click)="go('/active-order')"
+              >
+                Ver Detalles
+              </button>
+            </div>
+          </div>
+          } @else {
+          <div
+            class="glass-card rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-white/10"
+          >
+            <p class="text-sm text-secondary-text dark:text-white/70">
+              No hay orden activa en este momento.
+            </p>
+          </div>
+          }
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div
+            class="glass-card rounded-2xl p-4 shadow-sm flex flex-col justify-between h-28 relative overflow-hidden group"
+          >
+            <div
+              class="absolute right-0 top-0 p-3 opacity-10 transform translate-x-2 -translate-y-2 group-hover:scale-110 transition-transform"
+            >
+              <span class="material-symbols-outlined text-6xl text-primary"
+                >payments</span
+              >
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="p-1.5 bg-primary/10 rounded-lg text-primary">
+                <span class="material-symbols-outlined text-lg"
+                  >attach_money</span
+                >
+              </span>
+              <span class="text-xs font-bold text-slate-700 dark:text-white/80"
+                >Ganancias</span
+              >
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-slate-900 dark:text-white">
+                $125.50
+              </p>
+              <p class="text-[10px] text-green-600 font-medium">+12% vs ayer</p>
+            </div>
+          </div>
+
+          <div
+            class="glass-card rounded-2xl p-4 shadow-sm flex flex-col justify-between h-28 relative overflow-hidden group"
+          >
+            <div
+              class="absolute right-0 top-0 p-3 opacity-10 transform translate-x-2 -translate-y-2 group-hover:scale-110 transition-transform"
+            >
+              <span class="material-symbols-outlined text-6xl text-blue-500"
+                >history</span
+              >
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="p-1.5 bg-primary/10 rounded-lg text-primary">
+                <span class="material-symbols-outlined text-lg">history</span>
+              </span>
+              <span class="text-xs font-bold text-slate-700 dark:text-white/80"
+                >Historial</span
+              >
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-slate-900 dark:text-white">
+                12
+              </p>
+              <p class="text-[10px] text-secondary-text dark:text-white/50">
+                Entregas hoy
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-slate-900 dark:text-white text-lg font-bold">
+              Pedidos Disponibles
+            </h3>
+            <button
+              class="text-primary text-xs font-bold hover:underline"
+              type="button"
+              (click)="goToIncomingOrders()"
+            >
+              Ver alertas
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <div
+              class="glass-card rounded-2xl p-4 shadow-sm flex items-center justify-between group cursor-pointer hover:bg-white/50 dark:hover:bg-white/5 transition-colors"
+              (click)="goToIncomingOrders()"
+            >
+              <div class="flex items-center gap-3">
+                <div class="bg-primary/10 text-primary p-2.5 rounded-xl">
+                  <span class="material-symbols-outlined"
+                    >notifications_active</span
+                  >
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 dark:text-white text-sm">
+                    Servicios pendientes
+                  </h4>
+                  <p class="text-xs text-gray-500">
+                    Alertas 1 por 1 cada 30 segundos
+                  </p>
+                </div>
+              </div>
+              <button
+                class="h-8 w-8 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-all"
+              >
+                <span class="material-symbols-outlined text-lg"
+                  >arrow_forward</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="absolute bottom-24 right-4 z-30 bg-slate-900 dark:bg-white text-white dark:text-slate-900 p-3 rounded-full shadow-lg shadow-slate-900/20 hover:scale-105 active:scale-95 transition-all flex items-center justify-center"
+        (click)="go('/support-confirmation')"
+      >
+        <span class="material-symbols-outlined">support_agent</span>
+      </button>
+
+      <div class="fixed bottom-0 w-full z-30">
+        <app-bottom-nav></app-bottom-nav>
+      </div>
+    </div>
+  </div>
+</ion-content>

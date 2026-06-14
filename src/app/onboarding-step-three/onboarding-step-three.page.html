@@ -1,0 +1,379 @@
+<div
+  class="bg-background-light h-dvh text-slate-900 font-display overflow-hidden"
+>
+  <div
+    class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-hidden bg-white shadow-lg"
+  >
+    <div
+      class="flex items-center p-4 pb-2 justify-between sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-gray-100"
+    >
+      <button
+        aria-label="Regresar"
+        class="text-slate-900 flex size-12 shrink-0 items-center justify-center hover:bg-gray-100 rounded-full transition-colors"
+        type="button"
+        (click)="goBack()"
+      >
+        <span class="material-symbols-outlined text-2xl">arrow_back</span>
+      </button>
+      <h2
+        class="text-slate-900 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12"
+      >
+        @if (usesBicycle()) { Informacion de la Bicicleta } @else { Informacion de la Motocicleta }
+      </h2>
+    </div>
+
+    <div class="flex-1 overflow-y-auto pb-24" [formGroup]="form">
+      <div class="px-6 py-4">
+        <div class="flex items-center justify-between mb-2">
+          <span
+            class="text-xs font-semibold text-primary uppercase tracking-wider"
+            >Paso 3 de 4</span
+          >
+          <span class="text-xs text-secondary-text">75% Completado</span>
+        </div>
+        <div class="h-1 w-full bg-gray-200 rounded-full overflow-hidden">
+          <div class="h-full bg-primary w-3/4 rounded-full"></div>
+        </div>
+
+        <button
+          class="mt-4 w-full rounded-xl border text-sm font-semibold py-3 px-4 transition-all"
+          [class.border-primary]="usesBicycle()"
+          [class.bg-primary/10]="usesBicycle()"
+          [class.text-primary]="usesBicycle()"
+          [class.border-gray-300]="!usesBicycle()"
+          [class.bg-white]="!usesBicycle()"
+          [class.text-slate-700]="!usesBicycle()"
+          type="button"
+          (click)="toggleBicycleMode()"
+        >
+          @if (usesBicycle()) { Modo bicicleta activado } @else { Manejo en
+          bicicleta }
+        </button>
+      </div>
+
+      <div class="px-6 pb-6">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary">
+            @if (usesBicycle()) { directions_bike } @else { two_wheeler }
+          </span>
+          <h3 class="text-slate-900 text-lg font-bold leading-tight">
+            Datos del Vehiculo
+          </h3>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <label class="flex flex-col flex-1">
+            <p class="text-slate-900 text-sm font-medium leading-normal pb-2">
+              Marca
+            </p>
+            <input
+              class="form-input flex w-full rounded-lg border border-gray-300 bg-gray-50 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-base placeholder:text-gray-400 text-slate-900 transition-all"
+              [placeholder]="usesBicycle() ? 'Ej: GW' : 'Ej: Honda'"
+              formControlName="brand"
+            />
+          </label>
+          <label class="flex flex-col flex-1">
+            <p class="text-slate-900 text-sm font-medium leading-normal pb-2">
+              Modelo
+            </p>
+            <input
+              class="form-input flex w-full rounded-lg border border-gray-300 bg-gray-50 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-base placeholder:text-gray-400 text-slate-900 transition-all"
+              [placeholder]="usesBicycle() ? 'Ej: MTB 29' : 'Ej: CB125F'"
+              formControlName="model"
+            />
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex flex-col flex-1">
+            <p class="text-slate-900 text-sm font-medium leading-normal pb-2">
+              @if (usesBicycle()) { Serial } @else { Placa }
+            </p>
+            <input
+              class="form-input flex w-full rounded-lg border border-gray-300 bg-gray-50 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-base placeholder:text-gray-400 text-slate-900 uppercase transition-all"
+              [placeholder]="usesBicycle() ? 'GW-2024-000123' : 'ABC-123'"
+              [formControlName]="usesBicycle() ? 'serialNumber' : 'plate'"
+            />
+          </label>
+          <label class="flex flex-col flex-1">
+            <p class="text-slate-900 text-sm font-medium leading-normal pb-2">
+              Año
+            </p>
+            <input
+              class="form-input flex w-full rounded-lg border border-gray-300 bg-gray-50 focus:border-primary focus:ring-1 focus:ring-primary h-12 px-4 text-base placeholder:text-gray-400 text-slate-900 transition-all"
+              placeholder="2023"
+              type="number"
+              formControlName="year"
+            />
+          </label>
+        </div>
+      </div>
+
+      @if (!usesBicycle()) {
+      <div class="h-px bg-gray-100 mx-6 mb-6"></div>
+
+      <div class="px-6 pb-6">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary"
+            >folder_open</span
+          >
+          <h3 class="text-slate-900 text-lg font-bold leading-tight">
+            Documentacion
+          </h3>
+        </div>
+        <div class="flex flex-col gap-3">
+          <label
+            class="relative flex items-center justify-between p-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 hover:bg-primary/5 transition-colors cursor-pointer group"
+          >
+            <div class="flex items-center gap-3">
+              <div class="bg-primary/10 p-2 rounded-lg text-primary">
+                <span class="material-symbols-outlined text-xl">badge</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-900">
+                  Tarjeta de Propiedad
+                </p>
+                <p class="text-xs text-secondary-text">
+                  @if (ownershipCardFile()) { {{ ownershipCardFile() }} } @else
+                  { PDF o Imagen }
+                </p>
+              </div>
+            </div>
+            <span
+              class="material-symbols-outlined text-gray-400 group-hover:text-primary"
+              >upload_file</span
+            >
+            <input
+              class="absolute inset-0 opacity-0 cursor-pointer"
+              type="file"
+              (change)="onOwnershipCardSelected($event)"
+            />
+          </label>
+
+          <label
+            class="relative flex items-center justify-between p-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 hover:bg-primary/5 transition-colors cursor-pointer group"
+          >
+            <div class="flex items-center gap-3">
+              <div class="bg-primary/10 p-2 rounded-lg text-primary">
+                <span class="material-symbols-outlined text-xl"
+                  >health_and_safety</span
+                >
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-900">SOAT Vigente</p>
+                <p class="text-xs text-secondary-text">
+                  @if (soatFile()) { {{ soatFile() }} } @else { PDF o Imagen }
+                </p>
+              </div>
+            </div>
+            <span
+              class="material-symbols-outlined text-gray-400 group-hover:text-primary"
+              >upload_file</span
+            >
+            <input
+              class="absolute inset-0 opacity-0 cursor-pointer"
+              type="file"
+              (change)="onSoatSelected($event)"
+            />
+          </label>
+
+          <label
+            class="relative flex items-center justify-between p-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 hover:bg-primary/5 transition-colors cursor-pointer group"
+          >
+            <div class="flex items-center gap-3">
+              <div class="bg-primary/10 p-2 rounded-lg text-primary">
+                <span class="material-symbols-outlined text-xl"
+                  >engineering</span
+                >
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-900">
+                  Revision Tecno-Mecanica
+                </p>
+                <p class="text-xs text-secondary-text">
+                  @if (technicalReviewFile()) { {{ technicalReviewFile() }} }
+                  @else { PDF o Imagen }
+                </p>
+              </div>
+            </div>
+            <span
+              class="material-symbols-outlined text-gray-400 group-hover:text-primary"
+              >upload_file</span
+            >
+            <input
+              class="absolute inset-0 opacity-0 cursor-pointer"
+              type="file"
+              (change)="onTechnicalReviewSelected($event)"
+            />
+          </label>
+        </div>
+      </div>
+      } @else {
+      <div class="px-6 pb-6">
+        <div
+          class="rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm text-slate-700"
+        >
+          Se omite la documentacion de motocicleta porque seleccionaste manejo
+          en bicicleta.
+        </div>
+      </div>
+      }
+
+      <div class="h-px bg-gray-100 mx-6 mb-6"></div>
+
+      <div class="px-6 pb-6">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary">camera_alt</span>
+          <h3 class="text-slate-900 text-lg font-bold leading-tight">
+            Evidencia Fotografica
+          </h3>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <label
+            class="col-span-2 relative aspect-[3/1.5] rounded-xl overflow-hidden bg-gray-100 border border-gray-200 group cursor-pointer"
+          >
+            <div
+              class="absolute inset-0 flex flex-col items-center justify-center text-center p-4"
+            >
+              <div
+                class="bg-white p-3 rounded-full shadow-sm mb-2 group-hover:scale-110 transition-transform"
+              >
+                <span class="material-symbols-outlined text-primary"
+                  >add_a_photo</span
+                >
+              </div>
+              <p class="text-sm font-medium text-slate-900">
+                @if (usesBicycle()) { Selfie con la Bicicleta } @else { Selfie con la Motocicleta }
+              </p>
+              <p class="text-xs text-secondary-text mt-1">
+                @if (usesBicycle()) { El rostro y la bicicleta deben ser visibles } @else { El rostro y la moto deben ser visibles }
+              </p>
+            </div>
+            <input
+              class="absolute inset-0 opacity-0 cursor-pointer"
+              type="file"
+              accept="image/*"
+              capture="environment"
+              (change)="onSelfieWithVehicleSelected($event)"
+            />
+            @if (selfieWithMotorcycle()) {
+            <span
+              class="absolute top-2 right-2 text-[10px] bg-green-500 text-white px-2 py-1 rounded-full"
+              >Listo</span
+            >
+            }
+          </label>
+
+          <label
+            class="relative aspect-square rounded-xl overflow-hidden bg-gray-100 border border-gray-200 group cursor-pointer"
+          >
+            <div
+              class="absolute inset-0 flex flex-col items-center justify-center text-center p-2"
+            >
+              <div
+                class="bg-white p-2 rounded-full shadow-sm mb-2 group-hover:scale-110 transition-transform"
+              >
+                <span class="material-symbols-outlined text-primary text-xl"
+                  >@if (usesBicycle()) { directions_bike } @else { motorcycle }</span
+                >
+              </div>
+              <p class="text-xs font-medium text-slate-900 leading-tight">
+                @if (usesBicycle()) { Bicicleta Completa } @else { Moto Completa }
+              </p>
+              <p class="text-[10px] text-secondary-text mt-1">Lateral</p>
+            </div>
+            <input
+              class="absolute inset-0 opacity-0 cursor-pointer"
+              type="file"
+              accept="image/*"
+              capture="environment"
+              (change)="onFullVehiclePhotoSelected($event)"
+            />
+            @if (fullMotorcyclePhoto()) {
+            <span
+              class="absolute top-2 right-2 text-[10px] bg-green-500 text-white px-2 py-1 rounded-full"
+              >Listo</span
+            >
+            }
+          </label>
+
+          <label
+            class="relative aspect-square rounded-xl overflow-hidden bg-gray-100 border border-gray-200 group cursor-pointer"
+          >
+            <div
+              class="absolute inset-0 flex flex-col items-center justify-center text-center p-2"
+            >
+              <div
+                class="bg-white p-2 rounded-full shadow-sm mb-2 group-hover:scale-110 transition-transform"
+              >
+                <span class="material-symbols-outlined text-primary text-xl"
+                  >tag</span
+                >
+              </div>
+              <p class="text-xs font-medium text-slate-900 leading-tight">
+                @if (usesBicycle()) { Serial Legible } @else { Placa Legible }
+              </p>
+              <p class="text-[10px] text-secondary-text mt-1">Trasera</p>
+              @if (serialPhotoFile()) {
+              <p class="text-[10px] text-primary mt-1 truncate max-w-full px-2">{{ serialPhotoFile() }}</p>
+              }
+            </div>
+            <input
+              class="absolute inset-0 opacity-0 cursor-pointer"
+              type="file"
+              accept="image/*"
+              capture="environment"
+              (change)="onPlateOrSerialPhotoSelected($event)"
+            />
+            @if (licensePlatePhoto()) {
+            <span
+              class="absolute top-2 right-2 text-[10px] bg-green-500 text-white px-2 py-1 rounded-full"
+              >Listo</span
+            >
+            }
+          </label>
+        </div>
+      </div>
+
+      <div class="px-6 pb-2 text-center">
+        @if (submitErrorMessage()) {
+        <div
+          class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-left"
+        >
+          <p class="text-xs font-semibold text-rose-700">
+            {{ submitErrorMessage() }}
+          </p>
+        </div>
+        }
+        <p class="text-xs text-secondary-text leading-relaxed">
+          Al enviar esta solicitud, confirmas que la informacion proporcionada
+          es veridica.
+          <br />
+          <span class="font-medium text-slate-600"
+            >La solicitud sera revisada manualmente antes de activar tu
+            cuenta.</span
+          >
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="absolute bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-100 z-20"
+    >
+      <button
+        class="w-full text-white font-bold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2"
+        [class.bg-primary]="canSubmit() && !isSubmitting()"
+        [class.hover:bg-red-700]="canSubmit() && !isSubmitting()"
+        [class.shadow-lg]="canSubmit() && !isSubmitting()"
+        [class.shadow-red-500/20]="canSubmit() && !isSubmitting()"
+        [class.active:scale-[0.98]]="canSubmit() && !isSubmitting()"
+        [class.bg-gray-300]="!canSubmit() || isSubmitting()"
+        [class.cursor-not-allowed]="!canSubmit() || isSubmitting()"
+        [disabled]="!canSubmit() || isSubmitting()"
+        type="button"
+        (click)="submitRequest()"
+      >
+        <span>{{ isSubmitting() ? 'Enviando solicitud...' : 'Enviar solicitud' }}</span>
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</div>

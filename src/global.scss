@@ -34,4 +34,62 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+/* Tailwind CSS — @tailwind base solo emite variables CSS internas (shadows, rings, backdrop-filter).
+ * Preflight (resets del navegador) está desactivado en tailwind.config.js con corePlugins.preflight:false,
+ * por lo que no hay conflicto con el theming de Ionic. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark .glass-card {
+  background: rgba(42, 26, 25, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.toggle-checkbox:checked {
+  right: 0;
+  border-color: #de2817;
+  background-color: #de2817 !important;
+}
+
+.toggle-checkbox:checked + .toggle-label {
+  background-color: rgba(222, 40, 23, 0.2) !important;
+}
+
+.no-scrollbar::-webkit-scrollbar,
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar,
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.animate-pulse-fast {
+  animation: pulse-fast 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-fast {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.font-segoe-black {
+  font-family: "Segoe UI Black", "Segoe UI", sans-serif;
+  font-weight: 900;
+}

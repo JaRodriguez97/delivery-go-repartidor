@@ -1,0 +1,94 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-gray-50 dark:bg-background-dark min-h-screen text-slate-900 dark:text-slate-100 font-body"
+  >
+    <div
+      class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-hidden bg-white dark:bg-[#1e1e1e] shadow-2xl min-h-screen"
+    >
+      <div
+        class="flex-none pt-12 px-8 flex flex-col items-center justify-center"
+      >
+        <div
+          class="h-16 w-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 shadow-sm"
+        >
+          <span class="material-symbols-outlined text-primary text-4xl"
+            >local_shipping</span
+          >
+        </div>
+        <h1
+          class="text-3xl font-segoe-black text-slate-900 dark:text-white tracking-tight mb-2"
+        >
+          Delivery Go!
+        </h1>
+        <p class="text-text-secondary dark:text-gray-400 text-sm font-medium">
+          App para Conductores
+        </p>
+      </div>
+
+      <div class="flex-1 flex flex-col px-8">
+        <div class="mb-8">
+          <h2
+            class="text-2xl font-segoe-black text-slate-900 dark:text-white mb-6"
+          >
+            Iniciar sesion
+          </h2>
+          <form class="space-y-5" [formGroup]="form">
+            <div class="space-y-1.5">
+              <label
+                class="text-sm font-semibold text-slate-700 dark:text-gray-300"
+                >Correo o Telefono</label
+              >
+              <input
+                class="block w-full px-4 py-3.5 border border-input-border rounded-xl bg-input-bg"
+                placeholder="ejemplo@correo.com"
+                type="text"
+                formControlName="email"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label
+                class="text-sm font-semibold text-slate-700 dark:text-gray-300"
+                >Contrasena</label
+              >
+              <input
+                class="block w-full px-4 py-3.5 border border-input-border rounded-xl bg-input-bg"
+                placeholder="********"
+                type="password"
+                formControlName="password"
+              />
+            </div>
+            @if (errorMessage()) {
+            <p class="text-sm text-red-600 dark:text-red-400">
+              {{ errorMessage() }}
+            </p>
+            }
+            <button
+              class="w-full py-4 px-4 rounded-xl text-base font-bold text-white bg-primary hover:bg-primary-hover cursor-pointer"
+              type="button"
+              (click)="submit()"
+            >
+              {{ isSubmitting() ? 'Ingresando...' : 'Ingresar' }}
+            </button>
+          </form>
+        </div>
+
+        <div class="flex flex-col space-y-4 items-center mt-2">
+          <button
+            class="text-sm font-semibold text-primary hover:underline"
+            type="button"
+            (click)="goToRegistration()"
+          >
+            Eres nuevo? Registrate aqui
+          </button>
+          <button
+            class="text-sm font-medium text-slate-600 dark:text-gray-300"
+            type="button"
+            (click)="goOtp()"
+          >
+            Iniciar con codigo OTP
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

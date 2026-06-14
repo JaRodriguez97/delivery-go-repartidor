@@ -1,0 +1,100 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-slate-100 font-display"
+  >
+    <div
+      class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-hidden bg-white dark:bg-[#2a1a19] shadow-lg min-h-screen"
+    >
+      <div
+        class="flex items-center p-4 pb-2 justify-between sticky top-0 z-10 bg-white/95 dark:bg-[#2a1a19]/95"
+      >
+        <button
+          class="text-slate-900 dark:text-white flex size-12 items-center justify-center"
+          type="button"
+          (click)="backToLogin()"
+        >
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <div class="flex-1"></div>
+      </div>
+
+      <div
+        class="flex-1 flex flex-col items-center px-8 pt-8 pb-24 text-center"
+      >
+        <div class="bg-red-50 dark:bg-red-900/20 p-6 rounded-full mb-8">
+          <span class="material-symbols-outlined text-primary text-5xl"
+            >lock_open</span
+          >
+        </div>
+        <h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-3">
+          Verificacion de codigo
+        </h1>
+        <p
+          class="text-secondary-text dark:text-white/60 text-base leading-relaxed max-w-xs mx-auto mb-10"
+        >
+          Ingresa el codigo de 6 digitos enviado a tu correo o numero de
+          celular.
+        </p>
+        <div class="w-full mb-5">
+          <input
+            class="block w-full px-4 py-3.5 border border-input-border rounded-xl bg-input-bg"
+            placeholder="Correo o telefono"
+            type="text"
+            [formControl]="form.controls.identifier"
+          />
+        </div>
+        <div class="flex justify-center gap-2 sm:gap-3 mb-8 w-full">
+          <input
+            class="w-12 h-14 text-center text-2xl font-bold rounded-xl border-2 border-gray-200"
+            maxlength="1"
+            type="tel"
+            [formControl]="form.controls.d1"
+          />
+          <input
+            class="w-12 h-14 text-center text-2xl font-bold rounded-xl border-2 border-gray-200"
+            maxlength="1"
+            type="tel"
+            [formControl]="form.controls.d2"
+          />
+          <input
+            class="w-12 h-14 text-center text-2xl font-bold rounded-xl border-2 border-gray-200"
+            maxlength="1"
+            type="tel"
+            [formControl]="form.controls.d3"
+          />
+          <input
+            class="w-12 h-14 text-center text-2xl font-bold rounded-xl border-2 border-gray-200"
+            maxlength="1"
+            type="tel"
+            [formControl]="form.controls.d4"
+          />
+          <input
+            class="w-12 h-14 text-center text-2xl font-bold rounded-xl border-2 border-gray-200"
+            maxlength="1"
+            type="tel"
+            [formControl]="form.controls.d5"
+          />
+          <input
+            class="w-12 h-14 text-center text-2xl font-bold rounded-xl border-2 border-gray-200"
+            maxlength="1"
+            type="tel"
+            [formControl]="form.controls.d6"
+          />
+        </div>
+        @if (errorMessage()) {
+        <p class="text-sm text-red-600 dark:text-red-400 mb-5">
+          {{ errorMessage() }}
+        </p>
+        }
+        <button
+          class="w-full bg-primary text-white font-bold py-4 px-6 rounded-xl"
+          type="button"
+          (click)="verify()"
+          [disabled]="isSubmitting()"
+        >
+          {{ isSubmitting() ? 'Verificando...' : 'Verificar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>

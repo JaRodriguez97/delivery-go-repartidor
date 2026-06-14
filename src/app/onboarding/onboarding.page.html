@@ -1,0 +1,198 @@
+<div
+  class="bg-background-light font-display text-slate-900 h-dvh antialiased flex flex-col overflow-hidden selection:bg-primary/30"
+>
+  <header
+    class="sticky top-0 z-10 bg-neutral-surface/90 backdrop-blur-md border-b border-gray-100"
+  >
+    <div class="px-4 py-4 flex items-center justify-between">
+      <button
+        aria-label="Regresar"
+        class="p-2 -ml-2 rounded-full hover:bg-gray-100 transition-colors text-slate-900 group"
+        type="button"
+      >
+        <span
+          class="material-symbols-outlined text-2xl group-active:scale-95 transition-transform"
+          >arrow_back</span
+        >
+      </button>
+      <h2
+        class="text-base font-semibold tracking-wide text-slate-900 uppercase"
+      >
+        Delivery Go!
+      </h2>
+      <div class="w-10"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto px-6 pb-40">
+    <div class="pt-4 pb-2 flex justify-center">
+      <span class="text-xs font-bold tracking-[0.2em] uppercase text-primary"
+        >Paso 1 de 4</span
+      >
+    </div>
+
+    <div class="pt-8 pb-6 flex flex-col items-center text-center">
+      <div
+        class="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mb-6 text-primary"
+      >
+        <span class="material-symbols-outlined text-[40px]"
+          >two_wheeler</span
+        >
+      </div>
+      <h1
+        class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-3 tracking-tight"
+      >
+        Unite como<br />Repartidor
+      </h1>
+      <p class="text-slate-500 text-base leading-relaxed max-w-sm mx-auto">
+        Gana dinero extra entregando pedidos. Nuestro equipo validara tus
+        documentos manualmente para garantizar la seguridad.
+      </p>
+    </div>
+
+    <div class="flex justify-center mb-8">
+      <div class="flex items-center space-x-2" aria-label="Progreso onboarding">
+        <div class="h-1.5 w-8 bg-primary rounded-full"></div>
+        <div class="h-1.5 w-2 bg-gray-200 rounded-full"></div>
+        <div class="h-1.5 w-2 bg-gray-200 rounded-full"></div>
+        <div class="h-1.5 w-2 bg-gray-200 rounded-full"></div>
+      </div>
+    </div>
+
+    <div
+      class="bg-neutral-surface rounded-2xl p-6 shadow-soft border border-gray-100 mb-8"
+    >
+      <h3
+        class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-5"
+      >
+        Requisitos necesarios
+      </h3>
+      <div class="flex flex-col gap-y-1">
+        <label class="group flex items-center py-3.5 border-b border-gray-50">
+          <div class="relative flex items-center">
+            <input
+              [checked]="checks().personalData"
+              (change)="toggleCheck('personalData')"
+              class="checkbox-custom peer h-6 w-6 appearance-none rounded-lg border-2 border-slate-500 bg-white text-primary checked:border-primary checked:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all duration-200"
+              type="checkbox"
+            />
+          </div>
+          <div class="ml-4 flex-1">
+            <p
+              class="text-base font-medium text-slate-900 group-hover:text-primary transition-colors"
+            >
+              Datos personales
+            </p>
+          </div>
+          <span
+            class="material-symbols-outlined text-green-500 text-xl opacity-0 peer-checked:opacity-100 transition-opacity"
+            >check_circle</span
+          >
+        </label>
+
+        <label class="group flex items-center py-3.5 border-b border-gray-50">
+          <div class="relative flex items-center">
+            <input
+              [checked]="checks().identityDocument"
+              (change)="toggleCheck('identityDocument')"
+              class="checkbox-custom peer h-6 w-6 appearance-none rounded-lg border-2 border-slate-500 bg-white text-primary checked:border-primary checked:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all duration-200"
+              type="checkbox"
+            />
+          </div>
+          <div class="ml-4 flex-1">
+            <p
+              class="text-base font-medium text-slate-900 group-hover:text-primary transition-colors"
+            >
+              Documento de identidad
+            </p>
+          </div>
+        </label>
+
+        <label class="group flex items-center py-3.5 border-b border-gray-50">
+          <div class="relative flex items-center">
+            <input
+              [checked]="checks().motorcycleInfo"
+              (change)="toggleCheck('motorcycleInfo')"
+              class="checkbox-custom peer h-6 w-6 appearance-none rounded-lg border-2 border-slate-500 bg-white text-primary checked:border-primary checked:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all duration-200"
+              type="checkbox"
+            />
+          </div>
+          <div class="ml-4 flex-1">
+            <p
+              class="text-base font-medium text-slate-900 group-hover:text-primary transition-colors"
+            >
+              Informacion de la motocicleta
+            </p>
+          </div>
+        </label>
+
+        <label class="group flex items-center py-3.5 border-b border-gray-50">
+          <div class="relative flex items-center">
+            <input
+              [checked]="checks().vehicleDocuments"
+              (change)="toggleCheck('vehicleDocuments')"
+              class="checkbox-custom peer h-6 w-6 appearance-none rounded-lg border-2 border-slate-500 bg-white text-primary checked:border-primary checked:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all duration-200"
+              type="checkbox"
+            />
+          </div>
+          <div class="ml-4 flex-1">
+            <p
+              class="text-base font-medium text-slate-900 group-hover:text-primary transition-colors"
+            >
+              Documentos del vehiculo
+            </p>
+          </div>
+        </label>
+
+        <label class="group flex items-center py-3.5">
+          <div class="relative flex items-center">
+            <input
+              [checked]="checks().photoVerification"
+              (change)="toggleCheck('photoVerification')"
+              class="checkbox-custom peer h-6 w-6 appearance-none rounded-lg border-2 border-slate-500 bg-white text-primary checked:border-primary checked:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all duration-200"
+              type="checkbox"
+            />
+          </div>
+          <div class="ml-4 flex-1">
+            <p
+              class="text-base font-medium text-slate-900 group-hover:text-primary transition-colors"
+            >
+              Verificacion mediante fotos
+            </p>
+          </div>
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <div
+    class="fixed bottom-0 left-0 w-full bg-neutral-surface/95 backdrop-blur-xl border-t border-gray-100 px-6 py-5"
+  >
+    <div class="flex flex-col gap-4 max-w-md mx-auto">
+      <button
+        class="w-full flex items-center justify-center transition-all text-white font-bold text-lg h-14 rounded-xl"
+        [class.bg-primary]="canStartRegistration()"
+        [class.hover:bg-red-700]="canStartRegistration()"
+        [class.active:scale-[0.98]]="canStartRegistration()"
+        [class.shadow-lg]="canStartRegistration()"
+        [class.shadow-primary/30]="canStartRegistration()"
+        [class.bg-gray-300]="!canStartRegistration()"
+        [class.cursor-not-allowed]="!canStartRegistration()"
+        [class.text-white/80]="!canStartRegistration()"
+        [disabled]="!canStartRegistration()"
+        type="button"
+        (click)="completeStepOne()"
+      >
+        <span class="mr-2">Comenzar registro</span>
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+      </button>
+      <button
+        class="w-full text-slate-900 font-semibold text-base py-3 hover:bg-gray-100 rounded-xl transition-colors"
+        type="button"
+        (click)="goToLogin()"
+      >
+        Ya tengo cuenta
+      </button>
+    </div>
+  </div>
+</div>

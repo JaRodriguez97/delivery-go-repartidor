@@ -1,0 +1,110 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-slate-100 font-display"
+  >
+    <div
+      class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-hidden bg-white dark:bg-[#2a1a19] shadow-lg min-h-screen"
+    >
+      <div
+        class="flex items-center p-4 justify-between sticky top-0 z-10 bg-transparent"
+      >
+        <button
+          aria-label="Close"
+          class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition-colors ml-auto"
+          (click)="backHome()"
+        >
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+
+      <div
+        class="flex-1 flex flex-col items-center justify-center px-8 pb-20 text-center"
+      >
+        <div class="mb-8 relative">
+          <div
+            class="absolute inset-0 dark:bg-green-500/10 rounded-full blur-xl animate-pulse"
+          ></div>
+          <div
+            class="relative p-6 rounded-full inline-flex items-center justify-center ring-8 dark:ring-green-900/10 ring-primary/10 bg-primary dark:bg-primary text-white dark:text-white"
+          >
+            <span
+              class="material-symbols-outlined text-6xl"
+              style="
+                font-variation-settings:
+                  &quot;FILL&quot; 1,
+                  &quot;wght&quot; 600;
+              "
+              >check_circle</span
+            >
+          </div>
+        </div>
+
+        <h1
+          class="text-2xl font-bold text-slate-900 dark:text-white mb-3"
+          style="font-family: &quot;Segoe UI Black&quot;, sans-serif"
+        >
+          Solicitud Enviada!
+        </h1>
+        <p
+          class="text-secondary-text dark:text-white/70 text-base leading-relaxed mb-8 max-w-[280px]"
+        >
+          Tu solicitud fue recibida exitosamente. Un asesor de soporte se
+          comunicara contigo en breve.
+        </p>
+
+        <div
+          class="w-full bg-gray-50 dark:bg-white/5 rounded-2xl p-5 border border-gray-100 dark:border-white/10 mb-8"
+        >
+          <div
+            class="flex items-center justify-between mb-3 border-b border-gray-200 dark:border-white/10 pb-3"
+          >
+            <span
+              class="text-xs font-semibold text-secondary-text dark:text-white/50 uppercase tracking-wider"
+              >Ticket ID</span
+            >
+            <span
+              class="text-sm font-mono font-bold text-slate-900 dark:text-white"
+              >#REQ-89204</span
+            >
+          </div>
+          <div class="flex items-center gap-3">
+            <div
+              class="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-lg text-blue-600 dark:text-blue-400"
+            >
+              <span class="material-symbols-outlined text-xl">schedule</span>
+            </div>
+            <div class="text-left">
+              <p class="text-xs text-secondary-text dark:text-white/60">
+                Tiempo estimado de respuesta
+              </p>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                ~ 15 minutos
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 w-full">
+          <p class="text-xs text-secondary-text dark:text-white/40 mb-2">
+            Necesitas agregar mas detalles?
+          </p>
+          <button
+            class="w-full bg-white dark:bg-transparent border border-gray-200 dark:border-white/20 hover:bg-gray-50 dark:hover:bg-white/5 text-slate-700 dark:text-white font-semibold py-3.5 px-6 rounded-xl transition-all flex items-center justify-center gap-2"
+          >
+            <span class="material-symbols-outlined text-xl">chat</span>
+            <span>Ir al Chat de Soporte</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 bg-white dark:bg-[#2a1a19]">
+        <button
+          class="w-full text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-slate-900/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2 bg-primary hover:opacity-90"
+          (click)="backHome()"
+        >
+          <span>Volver al Inicio</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</ion-content>

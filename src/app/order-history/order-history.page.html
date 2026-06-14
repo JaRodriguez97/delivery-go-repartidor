@@ -1,0 +1,444 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-slate-100 font-display"
+  >
+    <div
+      class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-hidden bg-white dark:bg-[#2a1a19] shadow-lg min-h-screen"
+    >
+      <div
+        class="flex items-center p-4 pb-2 justify-between sticky top-0 z-30 bg-white/95 dark:bg-[#2a1a19]/95 backdrop-blur-sm border-b border-gray-100 dark:border-white/10"
+      >
+        <button
+          aria-label="Go back"
+          class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-center hover:bg-gray-100 dark:hover:bg-white/10 rounded-full transition-colors"
+          (click)="go('/dashboard')"
+        >
+          <span
+            class="material-symbols-outlined text-2xl text-primary"
+            style="color: #de2817 !important"
+            >arrow_back</span
+          >
+        </button>
+        <h2
+          class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12"
+        >
+          Historial de pedidos
+        </h2>
+      </div>
+
+      <div
+        class="sticky top-[65px] z-20 bg-white dark:bg-[#2a1a19] px-4 py-3 border-b border-gray-100 dark:border-white/5 shadow-sm"
+      >
+        <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+          <button
+            class="flex items-center gap-2 px-4 py-2 bg-primary/80 backdrop-blur-md text-white rounded-full text-sm font-semibold shrink-0 shadow-lg border border-primary/20"
+          >
+            <span
+              class="material-symbols-outlined text-lg text-primary"
+              style="color: #de2817 !important"
+              >calendar_month</span
+            >
+            Esta semana
+          </button>
+          <button
+            class="flex items-center gap-2 px-4 py-2 bg-white/50 dark:bg-white/5 text-slate-700 dark:text-slate-200 rounded-full text-sm font-medium shrink-0 border border-primary/10 hover:border-primary/30 transition-colors"
+          >
+            <span
+              class="material-symbols-outlined text-lg text-primary"
+              style="color: #de2817 !important"
+              >filter_list</span
+            >
+            Estado
+          </button>
+          <button
+            class="flex items-center gap-2 px-4 py-2 bg-white/50 dark:bg-white/5 text-slate-700 dark:text-slate-200 rounded-full text-sm font-medium shrink-0 border border-primary/10 hover:border-primary/30 transition-colors"
+          >
+            <span
+              class="material-symbols-outlined text-lg text-primary"
+              style="color: #de2817 !important"
+              >payments</span
+            >
+            Ganancias
+          </button>
+        </div>
+        <div class="flex justify-between items-center mt-3 px-1">
+          <span
+            class="text-xs font-semibold text-secondary-text uppercase tracking-wider"
+            >Mostrando 8 pedidos</span
+          >
+          <span
+            class="text-sm font-bold text-primary bg-primary/10 px-3 py-1 rounded-full"
+            >$182.500 Total</span
+          >
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto bg-gray-50/50 dark:bg-[#2a1a19]">
+        <div
+          class="bg-white dark:bg-white/5 border-b border-gray-100 dark:border-white/10 p-4 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
+        >
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex gap-3">
+              <div
+                class="bg-primary/20 p-2.5 rounded-xl h-fit border border-primary/10"
+              >
+                <span
+                  class="material-symbols-outlined dark:text-orange-400 text-primary"
+                  style="color: #de2817 !important"
+                  >restaurant</span
+                >
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">
+                  Hamburguesas El Corral
+                </h3>
+                <p
+                  class="text-xs text-secondary-text dark:text-white/60 mt-0.5"
+                >
+                  Calle 123 #45-67 • Hace 2h
+                </p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span
+                class="block font-bold text-slate-900 dark:text-white text-base"
+                >$12.500</span
+              >
+              <span class="text-xs text-gray-400 dark:text-white/40"
+                >Efectivo</span
+              >
+            </div>
+          </div>
+          <div class="flex justify-between items-center mt-3 pl-[52px]">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium dark:bg-green-500/20 dark:text-green-300 bg-primary/10 text-primary"
+              ><span
+                class="material-symbols-outlined text-[14px]"
+                style="color: #de2817 !important"
+                >check_circle</span
+              >
+              Entregado</span
+            >
+            <button class="text-xs font-semibold text-primary hover:underline">
+              Ver detalles
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-white dark:bg-white/5 border-b border-gray-100 dark:border-white/10 p-4 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
+        >
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex gap-3">
+              <div
+                class="bg-primary/20 p-2.5 rounded-xl h-fit border border-primary/10"
+              >
+                <span
+                  class="material-symbols-outlined dark:text-red-400 text-primary"
+                  style="color: #de2817 !important"
+                  >local_pizza</span
+                >
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">
+                  Papa John's Pizza
+                </h3>
+                <p
+                  class="text-xs text-secondary-text dark:text-white/60 mt-0.5"
+                >
+                  Av. Principal #10-20 • Hace 4h
+                </p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span
+                class="block font-bold text-slate-900 dark:text-white text-base"
+                >$8.200</span
+              >
+              <span class="text-xs text-gray-400 dark:text-white/40"
+                >Tarjeta</span
+              >
+            </div>
+          </div>
+          <div class="flex justify-between items-center mt-3 pl-[52px]">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium dark:bg-green-500/20 dark:text-green-300 bg-primary/10 text-primary"
+              ><span
+                class="material-symbols-outlined text-[14px]"
+                style="color: #de2817 !important"
+                >check_circle</span
+              >
+              Entregado</span
+            >
+            <button class="text-xs font-semibold text-primary hover:underline">
+              Ver detalles
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-white dark:bg-white/5 border-b border-gray-100 dark:border-white/10 p-4 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
+        >
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex gap-3">
+              <div
+                class="bg-primary/20 p-2.5 rounded-xl h-fit border border-primary/10"
+              >
+                <span
+                  class="material-symbols-outlined dark:text-yellow-400 text-primary"
+                  style="color: #de2817 !important"
+                  >lunch_dining</span
+                >
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">
+                  Subway
+                </h3>
+                <p
+                  class="text-xs text-secondary-text dark:text-white/60 mt-0.5"
+                >
+                  Centro Comercial Santa Fe • Ayer
+                </p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span
+                class="block font-bold text-gray-400 dark:text-white/40 text-base line-through"
+                >$6.000</span
+              >
+              <span class="text-xs text-gray-400 dark:text-white/40"
+                >Cancelado</span
+              >
+            </div>
+          </div>
+          <div class="flex justify-between items-center mt-3 pl-[52px]">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium dark:bg-red-500/20 dark:text-red-300 bg-primary/5 border border-primary/10 text-gray-500"
+              ><span
+                class="material-symbols-outlined text-[14px]"
+                style="color: #de2817 !important"
+                >cancel</span
+              >
+              Cancelado</span
+            >
+            <button
+              class="text-xs font-semibold text-gray-500 hover:text-slate-900 dark:hover:text-white hover:underline"
+            >
+              Ver detalles
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-white dark:bg-white/5 border-b border-gray-100 dark:border-white/10 p-4 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
+        >
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex gap-3">
+              <div
+                class="bg-primary/20 p-2.5 rounded-xl h-fit border border-primary/10"
+              >
+                <span
+                  class="material-symbols-outlined dark:text-blue-400 text-primary"
+                  style="color: #de2817 !important"
+                  >rice_bowl</span
+                >
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">
+                  Wok &amp; Roll
+                </h3>
+                <p
+                  class="text-xs text-secondary-text dark:text-white/60 mt-0.5"
+                >
+                  Calle 85 #15-30 • Ayer
+                </p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span
+                class="block font-bold text-slate-900 dark:text-white text-base"
+                >$15.800</span
+              >
+              <span class="text-xs text-gray-400 dark:text-white/40"
+                >Billetera</span
+              >
+            </div>
+          </div>
+          <div class="flex justify-between items-center mt-3 pl-[52px]">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium dark:bg-green-500/20 dark:text-green-300 bg-primary/10 text-primary"
+              ><span
+                class="material-symbols-outlined text-[14px]"
+                style="color: #de2817 !important"
+                >check_circle</span
+              >
+              Entregado</span
+            >
+            <button class="text-xs font-semibold text-primary hover:underline">
+              Ver detalles
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-white dark:bg-white/5 border-b border-gray-100 dark:border-white/10 p-4 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
+        >
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex gap-3">
+              <div
+                class="bg-primary/20 p-2.5 rounded-xl h-fit border border-primary/10"
+              >
+                <span
+                  class="material-symbols-outlined dark:text-pink-400 text-primary"
+                  style="color: #de2817 !important"
+                  >icecream</span
+                >
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">
+                  Crepes &amp; Waffles
+                </h3>
+                <p
+                  class="text-xs text-secondary-text dark:text-white/60 mt-0.5"
+                >
+                  Zona G • 20 Jun
+                </p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span
+                class="block font-bold text-slate-900 dark:text-white text-base"
+                >$9.500</span
+              >
+              <span class="text-xs text-gray-400 dark:text-white/40"
+                >Efectivo</span
+              >
+            </div>
+          </div>
+          <div class="flex justify-between items-center mt-3 pl-[52px]">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium dark:bg-green-500/20 dark:text-green-300 bg-primary/10 text-primary"
+              ><span
+                class="material-symbols-outlined text-[14px]"
+                style="color: #de2817 !important"
+                >check_circle</span
+              >
+              Entregado</span
+            >
+            <button class="text-xs font-semibold text-primary hover:underline">
+              Ver detalles
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-white dark:bg-white/5 border-b border-gray-100 dark:border-white/10 p-4 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
+        >
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex gap-3">
+              <div
+                class="bg-primary/20 p-2.5 rounded-xl h-fit border border-primary/10"
+              >
+                <span
+                  class="material-symbols-outlined dark:text-purple-400 text-primary"
+                  style="color: #de2817 !important"
+                  >coffee</span
+                >
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">
+                  Juan Valdez Cafe
+                </h3>
+                <p
+                  class="text-xs text-secondary-text dark:text-white/60 mt-0.5"
+                >
+                  Parque 93 • 20 Jun
+                </p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span
+                class="block font-bold text-slate-900 dark:text-white text-base"
+                >$5.100</span
+              >
+              <span class="text-xs text-gray-400 dark:text-white/40"
+                >Tarjeta</span
+              >
+            </div>
+          </div>
+          <div class="flex justify-between items-center mt-3 pl-[52px]">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 dark:bg-amber-500/20 dark:text-amber-300 border border-primary text-primary bg-transparent"
+              ><span
+                class="material-symbols-outlined text-[14px]"
+                style="color: #de2817 !important"
+                >report_problem</span
+              >
+              Reportado</span
+            >
+            <button class="text-xs font-semibold text-primary hover:underline">
+              Ver detalles
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="bg-white dark:bg-white/5 border-b border-gray-100 dark:border-white/10 p-4 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
+        >
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex gap-3">
+              <div
+                class="bg-primary/20 p-2.5 rounded-xl h-fit border border-primary/10"
+              >
+                <span
+                  class="material-symbols-outlined dark:text-teal-400 text-primary"
+                  style="color: #de2817 !important"
+                  >kebab_dining</span
+                >
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-base">
+                  El Kebab Original
+                </h3>
+                <p
+                  class="text-xs text-secondary-text dark:text-white/60 mt-0.5"
+                >
+                  Chapinero • 19 Jun
+                </p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span
+                class="block font-bold text-slate-900 dark:text-white text-base"
+                >$11.000</span
+              >
+              <span class="text-xs text-gray-400 dark:text-white/40"
+                >Billetera</span
+              >
+            </div>
+          </div>
+          <div class="flex justify-between items-center mt-3 pl-[52px]">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium dark:bg-green-500/20 dark:text-green-300 bg-primary/10 text-primary"
+              ><span
+                class="material-symbols-outlined text-[14px]"
+                style="color: #de2817 !important"
+                >check_circle</span
+              >
+              Entregado</span
+            >
+            <button class="text-xs font-semibold text-primary hover:underline">
+              Ver detalles
+            </button>
+          </div>
+        </div>
+
+        <div class="h-20"></div>
+      </div>
+
+      <div class="fixed bottom-0 w-full z-30">
+        <app-bottom-nav></app-bottom-nav>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,443 @@
+<ion-content [fullscreen]="true">
+  <div
+    class="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-slate-100 font-display"
+  >
+    <div
+      class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-hidden bg-white dark:bg-[#2a1a19] shadow-lg min-h-screen"
+    >
+      <div
+        class="flex items-center px-4 py-3 justify-between sticky top-0 z-20 bg-primary dark:bg-[#2a1a19] text-white border-b border-white/10 shadow-sm"
+      >
+        <button
+          aria-label="Go back"
+          class="flex size-10 shrink-0 items-center justify-center hover:bg-white/10 rounded-full transition-colors"
+          (click)="go('/dashboard')"
+        >
+          <span class="material-symbols-outlined text-2xl">arrow_back</span>
+        </button>
+        <h2 class="text-lg font-bold leading-tight flex-1 text-center">
+          Ganancias
+        </h2>
+        <button
+          aria-label="Filter"
+          class="flex size-10 shrink-0 items-center justify-center hover:bg-white/10 rounded-full transition-colors"
+        >
+          <span class="material-symbols-outlined text-2xl">calendar_month</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto pb-6 bg-slate-50 dark:bg-[#2a1a19]">
+        <div class="pt-6 px-4 mb-6">
+          <div
+            class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 -mx-4 px-4 snap-x"
+          >
+            <div
+              class="min-w-[85%] snap-center bg-white dark:bg-white/5 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 relative overflow-hidden group"
+            >
+              <div class="absolute right-0 top-0 p-3 opacity-10">
+                <span class="material-symbols-outlined text-6xl text-primary"
+                  >today</span
+                >
+              </div>
+              <p
+                class="text-sm font-medium text-secondary-text dark:text-white/60 mb-1"
+              >
+                Ganancias de Hoy
+              </p>
+              <div class="flex items-baseline gap-1">
+                <span
+                  class="text-3xl font-extrabold text-slate-900 dark:text-white"
+                  >$125.000</span
+                >
+                <span
+                  class="text-xs font-semibold text-success bg-success/10 px-1.5 py-0.5 rounded flex items-center"
+                  ><span class="material-symbols-outlined text-[10px] mr-0.5"
+                    >trending_up</span
+                  >+12%</span
+                >
+              </div>
+              <div
+                class="mt-4 flex items-center gap-4 text-xs font-medium text-slate-500 dark:text-white/50"
+              >
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base"
+                    >schedule</span
+                  >
+                  5h 20m
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base"
+                    >local_shipping</span
+                  >
+                  12 Ordenes
+                </div>
+              </div>
+              <div
+                class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/40 to-primary"
+              ></div>
+            </div>
+
+            <div
+              class="min-w-[85%] snap-center bg-white dark:bg-white/5 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 relative overflow-hidden group"
+            >
+              <div class="absolute right-0 top-0 p-3 opacity-10">
+                <span class="material-symbols-outlined text-6xl text-primary"
+                  >date_range</span
+                >
+              </div>
+              <p
+                class="text-sm font-medium text-secondary-text dark:text-white/60 mb-1"
+              >
+                Esta Semana
+              </p>
+              <div class="flex items-baseline gap-1">
+                <span
+                  class="text-3xl font-extrabold text-slate-900 dark:text-white"
+                  >$840.500</span
+                >
+                <span
+                  class="text-xs font-semibold text-success bg-success/10 px-1.5 py-0.5 rounded flex items-center"
+                  ><span class="material-symbols-outlined text-[10px] mr-0.5"
+                    >trending_up</span
+                  >+5%</span
+                >
+              </div>
+              <div
+                class="mt-4 flex items-center gap-4 text-xs font-medium text-slate-500 dark:text-white/50"
+              >
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base"
+                    >schedule</span
+                  >
+                  32h 10m
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base"
+                    >local_shipping</span
+                  >
+                  68 Ordenes
+                </div>
+              </div>
+              <div
+                class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 to-blue-600"
+              ></div>
+            </div>
+
+            <div
+              class="min-w-[85%] snap-center bg-white dark:bg-white/5 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 relative overflow-hidden group"
+            >
+              <div class="absolute right-0 top-0 p-3 opacity-10">
+                <span class="material-symbols-outlined text-6xl text-primary"
+                  >calendar_month</span
+                >
+              </div>
+              <p
+                class="text-sm font-medium text-secondary-text dark:text-white/60 mb-1"
+              >
+                Este Mes
+              </p>
+              <div class="flex items-baseline gap-1">
+                <span
+                  class="text-3xl font-extrabold text-slate-900 dark:text-white"
+                  >$3.2M</span
+                >
+              </div>
+              <div
+                class="mt-4 flex items-center gap-4 text-xs font-medium text-slate-500 dark:text-white/50"
+              >
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base"
+                    >schedule</span
+                  >
+                  140h
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-base"
+                    >local_shipping</span
+                  >
+                  284 Ordenes
+                </div>
+              </div>
+              <div
+                class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-400 to-purple-600"
+              ></div>
+            </div>
+          </div>
+
+          <div class="flex justify-center gap-1.5">
+            <div class="w-2 h-2 rounded-full bg-primary"></div>
+            <div
+              class="w-2 h-2 rounded-full bg-gray-300 dark:bg-white/20"
+            ></div>
+            <div
+              class="w-2 h-2 rounded-full bg-gray-300 dark:bg-white/20"
+            ></div>
+          </div>
+        </div>
+
+        <div class="px-4 mb-6">
+          <div
+            class="bg-white dark:bg-white/5 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5"
+          >
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-bold text-slate-900 dark:text-white">
+                Resumen Semanal
+              </h3>
+              <button
+                class="text-xs font-semibold text-primary hover:text-primary-dark"
+              >
+                Ver detalles
+              </button>
+            </div>
+            <div class="flex items-end justify-between h-32 gap-2 pt-2">
+              <div
+                class="flex flex-col items-center gap-2 flex-1 group cursor-pointer"
+              >
+                <div
+                  class="w-full bg-gray-100 dark:bg-white/10 rounded-t-md relative h-full flex items-end overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-primary/40 group-hover:bg-primary transition-all duration-300 rounded-t-md"
+                    style="height: 40%"
+                  ></div>
+                </div>
+                <span
+                  class="text-[10px] font-medium text-secondary-text dark:text-white/50 uppercase"
+                  >L</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center gap-2 flex-1 group cursor-pointer"
+              >
+                <div
+                  class="w-full bg-gray-100 dark:bg-white/10 rounded-t-md relative h-full flex items-end overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-primary/60 group-hover:bg-primary transition-all duration-300 rounded-t-md"
+                    style="height: 65%"
+                  ></div>
+                </div>
+                <span
+                  class="text-[10px] font-medium text-secondary-text dark:text-white/50 uppercase"
+                  >M</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center gap-2 flex-1 group cursor-pointer"
+              >
+                <div
+                  class="w-full bg-gray-100 dark:bg-white/10 rounded-t-md relative h-full flex items-end overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-primary/30 group-hover:bg-primary transition-all duration-300 rounded-t-md"
+                    style="height: 35%"
+                  ></div>
+                </div>
+                <span
+                  class="text-[10px] font-medium text-secondary-text dark:text-white/50 uppercase"
+                  >M</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center gap-2 flex-1 group cursor-pointer"
+              >
+                <div
+                  class="w-full bg-gray-100 dark:bg-white/10 rounded-t-md relative h-full flex items-end overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-primary group-hover:bg-primary transition-all duration-300 rounded-t-md shadow-[0_0_10px_rgba(222,40,23,0.3)]"
+                    style="height: 85%"
+                  ></div>
+                </div>
+                <span class="text-[10px] font-bold text-primary uppercase"
+                  >J</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center gap-2 flex-1 group cursor-pointer"
+              >
+                <div
+                  class="w-full bg-gray-100 dark:bg-white/10 rounded-t-md relative h-full flex items-end overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-primary/80 group-hover:bg-primary transition-all duration-300 rounded-t-md"
+                    style="height: 75%"
+                  ></div>
+                </div>
+                <span
+                  class="text-[10px] font-medium text-secondary-text dark:text-white/50 uppercase"
+                  >V</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center gap-2 flex-1 group cursor-pointer"
+              >
+                <div
+                  class="w-full bg-gray-100 dark:bg-white/10 rounded-t-md relative h-full flex items-end overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-primary/90 group-hover:bg-primary transition-all duration-300 rounded-t-md"
+                    style="height: 90%"
+                  ></div>
+                </div>
+                <span
+                  class="text-[10px] font-medium text-secondary-text dark:text-white/50 uppercase"
+                  >S</span
+                >
+              </div>
+              <div
+                class="flex flex-col items-center gap-2 flex-1 group cursor-pointer"
+              >
+                <div
+                  class="w-full bg-gray-100 dark:bg-white/10 rounded-t-md relative h-full flex items-end overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-primary/50 group-hover:bg-primary transition-all duration-300 rounded-t-md"
+                    style="height: 50%"
+                  ></div>
+                </div>
+                <span
+                  class="text-[10px] font-medium text-secondary-text dark:text-white/50 uppercase"
+                  >D</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 mb-2">
+          <h3
+            class="text-sm font-bold text-slate-900 dark:text-white mb-3 uppercase tracking-wider pl-1"
+          >
+            Pagos Pendientes
+          </h3>
+          <div
+            class="bg-white dark:bg-white/5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 overflow-hidden"
+          >
+            <div
+              class="p-4 border-b border-gray-100 dark:border-white/5 flex justify-between items-center hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-pending/10 text-pending flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-xl">pending</span>
+                </div>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white text-sm">
+                    Corte Semana 42
+                  </p>
+                  <p class="text-xs text-secondary-text dark:text-white/50">
+                    Procesando para Lunes
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900 dark:text-white">$450.000</p>
+                <p class="text-xs font-medium text-pending">En revision</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 mt-6 mb-24">
+          <h3
+            class="text-sm font-bold text-slate-900 dark:text-white mb-3 uppercase tracking-wider pl-1"
+          >
+            Historial de Pagos
+          </h3>
+          <div
+            class="bg-white dark:bg-white/5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 overflow-hidden"
+          >
+            <div
+              class="p-4 border-b border-gray-100 dark:border-white/5 flex justify-between items-center hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-success/10 text-success flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-xl"
+                    >check_circle</span
+                  >
+                </div>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white text-sm">
+                    Transferencia Bancaria
+                  </p>
+                  <p class="text-xs text-secondary-text dark:text-white/50">
+                    15 Oct, 2023
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900 dark:text-white">$820.500</p>
+                <p class="text-xs font-medium text-success">Pagado</p>
+              </div>
+            </div>
+            <div
+              class="p-4 border-b border-gray-100 dark:border-white/5 flex justify-between items-center hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-success/10 text-success flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-xl"
+                    >check_circle</span
+                  >
+                </div>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white text-sm">
+                    Transferencia Bancaria
+                  </p>
+                  <p class="text-xs text-secondary-text dark:text-white/50">
+                    08 Oct, 2023
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900 dark:text-white">$750.000</p>
+                <p class="text-xs font-medium text-success">Pagado</p>
+              </div>
+            </div>
+            <div
+              class="p-4 border-b border-gray-100 dark:border-white/5 flex justify-between items-center hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-success/10 text-success flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-xl"
+                    >check_circle</span
+                  >
+                </div>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white text-sm">
+                    Transferencia Bancaria
+                  </p>
+                  <p class="text-xs text-secondary-text dark:text-white/50">
+                    01 Oct, 2023
+                  </p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900 dark:text-white">$690.000</p>
+                <p class="text-xs font-medium text-success">Pagado</p>
+              </div>
+            </div>
+            <div class="p-3 bg-gray-50 dark:bg-white/5 text-center">
+              <button
+                class="text-xs font-bold text-primary hover:text-primary-dark transition-colors uppercase tracking-wide"
+              >
+                Ver historial completo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fixed bottom-0  w-full z-30">
+        <app-bottom-nav></app-bottom-nav>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,72 @@
+@if (visible()) {
+  <div
+    class="fixed inset-0 z-[9] bg-background-light font-display w-full overflow-hidden flex flex-col items-center justify-between transition-opacity duration-500 ease-in-out"
+    [class.opacity-0]="hiding()"
+    [class.pointer-events-none]="hiding()"
+  >
+    <!-- Top decorative element -->
+    <div
+      class="absolute z-[10] top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"
+    ></div>
+
+    <!-- Main Content Area: Centered Logo -->
+    <div
+      class="flex-1 flex flex-col items-center justify-center w-full px-8 animate-pulse"
+    >
+      <div class="flex flex-col items-center gap-6">
+        <!-- App Icon / Logo Graphic -->
+        <div
+          class="w-40 h-40 rounded-2xl flex items-center justify-center rotate-3 transition-transform"
+        >
+          <img
+            src="../../assets/icon/icono.png"
+            alt="Delivery GO Repartidor"
+            class="w-full h-full object-contain logo-shadow"
+          />
+        </div>
+
+        <!-- App Name -->
+        <h1
+          class="text-slate-900 text-4xl font-black tracking-tighter text-center leading-tight"
+        >
+          Delivery <span class="text-primary">Go!</span>
+        </h1>
+
+        <!-- Tagline -->
+        <p
+          class="text-slate-500 text-sm font-medium tracking-wide uppercase text-center"
+        >
+          Aplicacion Socio Conductor
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Section: Loading Indicator & Version -->
+    <div class="w-full pb-12 px-12 flex flex-col items-center gap-6">
+      <!-- Loading Bar Component -->
+      <div class="w-full max-w-[200px] flex flex-col items-center gap-3">
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div
+            class="h-full bg-primary rounded-full animate-wiggle"
+            style="width: 40%"
+          ></div>
+        </div>
+        <p
+          class="text-slate-400 text-xs font-semibold uppercase tracking-wider"
+        >
+          Cargando...
+        </p>
+      </div>
+
+      <!-- Version Number -->
+      <div class="text-slate-300 text-[10px] font-mono">
+        v1.0.0 (Build 1) &middot; 2026
+      </div>
+    </div>
+
+    <!-- Background Decoration -->
+    <div
+      class="absolute inset-0 z-[-1] opacity-[0.03] pointer-events-none bg-cover bg-center mix-blend-multiply"
+    ></div>
+  </div>
+}

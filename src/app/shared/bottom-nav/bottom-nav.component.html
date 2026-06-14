@@ -1,0 +1,23 @@
+<div
+  class="w-full bg-white dark:bg-[#2a1a19] border-t border-gray-500 dark:border-white/5 px-6 py-2 pb-6"
+>
+  <nav class="flex justify-between items-center">
+    @for (item of items; track item.route) {
+      <button
+        class="flex flex-col items-center gap-1 transition-colors group bg-white"
+        [class.text-primary]="isActive(item.route)"
+        [class.text-gray-400]="!isActive(item.route)"
+        [class.hover:text-slate-900]="!isActive(item.route)"
+        [class.dark:hover:text-white]="!isActive(item.route)"
+        (click)="go(item.route)"
+      >
+        <span
+          class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform"
+          [class.filled]="isActive(item.route)"
+          >{{ item.icon }}</span
+        >
+        <span class="text-[10px] font-medium">{{ item.label }}</span>
+      </button>
+    }
+  </nav>
+</div>
